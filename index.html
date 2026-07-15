@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Momentum | Premium RideShare & Rental Platform</title>
+  
+  <!-- Fonts Preloading -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#2563eb",
+            "primary-container": "#dbe1ff",
+            background: "#f8f9fa",
+            surface: "#ffffff",
+            "on-surface": "#191c1d",
+            "on-surface-variant": "#434655",
+            outline: "#737686",
+            "outline-variant": "#c3c6d7",
+            error: "#ba1a1a"
+          },
+          borderRadius: {
+            xl: "1rem",
+            "2xl": "1.5rem"
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-slate-100 flex min-h-screen overflow-hidden selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== DESKTOP SHOWCASE DASHBOARD ==================== -->
+  <aside class="hidden lg:flex flex-col w-[450px] xl:w-[500px] border-r border-slate-800 p-8 justify-between dashboard-panel overflow-y-auto shrink-0 select-none">
+    
+    <!-- Header Branding -->
+    <div>
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+          <span class="material-symbols-outlined text-white text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight font-['Montserrat']">MOMENTUM</h1>
+          <p class="text-xs text-slate-400">High-Performance Travel Platform</p>
+        </div>
+      </div>
+      
+      <!-- Simulation Status -->
+      <div class="glass-card p-5 mb-6">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Simulator Engine</h2>
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span id="dashboard-status-indicator" class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+            <span id="dashboard-app-status" class="text-sm font-medium text-slate-200">Home Screen</span>
+          </div>
+          <span class="text-[10px] bg-slate-800 text-slate-300 font-mono py-0.5 px-2 rounded-full border border-slate-700">API 1.0</span>
+        </div>
+        
+        <!-- Live Route Card (hidden by default, shown during active trip) -->
+        <div id="dashboard-active-route-card" class="bg-blue-950/20 border border-blue-900/40 rounded-xl p-4 mt-2 hidden transition-all duration-300">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-blue-400 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping"></span> Active Trip Tracking
+            </span>
+            <span id="dash-eta-text" class="text-xs font-bold text-blue-400 font-mono">2 mins</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-600/10 flex items-center justify-center border border-blue-500/20 text-blue-400">
+              <span class="material-symbols-outlined text-lg">local_taxi</span>
+            </div>
+            <div>
+              <p id="dash-driver-name" class="text-xs font-bold text-slate-100">-</p>
+              <p id="dash-vehicle-info" class="text-[10px] text-slate-400">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control Panel -->
+      <div class="glass-card p-5 mb-6">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3.5">Developer Scenarios</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="triggerScenario('traffic')" class="glass-button py-2.5 px-3 rounded-xl text-left text-xs font-medium flex items-center gap-2 hover:border-slate-600">
+            <span class="material-symbols-outlined text-yellow-500 text-base">traffic</span>
+            <span>Traffic Delay</span>
+          </button>
+          <button onclick="triggerScenario('promo')" class="glass-button py-2.5 px-3 rounded-xl text-left text-xs font-medium flex items-center gap-2 hover:border-slate-600">
+            <span class="material-symbols-outlined text-green-500 text-base">percent</span>
+            <span>Apply Coupon</span>
+          </button>
+          <button onclick="triggerScenario('wallet')" class="glass-button py-2.5 px-3 rounded-xl text-left text-xs font-medium flex items-center gap-2 col-span-2 hover:border-slate-600">
+            <span class="material-symbols-outlined text-blue-400 text-base">add_card</span>
+            <span>Add $50 to Virtual Wallet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-time metrics -->
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="glass-card p-3.5 text-center">
+          <p class="text-[10px] text-slate-400 font-medium mb-1">Sim Completed</p>
+          <p class="widget-trips text-lg font-bold text-slate-100 font-mono">18</p>
+        </div>
+        <div class="glass-card p-3.5 text-center">
+          <p class="text-[10px] text-slate-400 font-medium mb-1">CO₂ Offset</p>
+          <p class="widget-co2 text-lg font-bold text-green-400 font-mono">42.8 kg</p>
+        </div>
+        <div class="glass-card p-3.5 text-center">
+          <p class="text-[10px] text-slate-400 font-medium mb-1">Wallet Cash</p>
+          <p class="widget-balance text-lg font-bold text-blue-400 font-mono">$124.50</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Simulation Logs Console -->
+    <div class="flex-grow flex flex-col min-h-[180px] mb-6">
+      <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Virtual Console
+      </h2>
+      <div id="simulation-logs" class="flex-grow bg-slate-900/60 border border-slate-800/80 rounded-xl p-4 overflow-y-auto max-h-[220px] hide-scrollbar select-text">
+        <!-- Logs dynamically injected here -->
+      </div>
+    </div>
+    
+    <!-- Footer credits -->
+    <div class="text-[10px] text-slate-500 flex items-center justify-between">
+      <span>Built with HTML • CSS • JS</span>
+      <span>Gemini 3.5 Flash</span>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN SIMULATOR CONTAINER ==================== -->
+  <main class="flex-grow flex items-center justify-center p-6 bg-slate-900/40 relative">
+    
+    <!-- Background glowing shapes -->
+    <div class="absolute w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] top-1/4 left-1/4 pointer-events-none"></div>
+    <div class="absolute w-[400px] h-[400px] bg-purple-600/5 rounded-full blur-[100px] bottom-1/4 right-1/4 pointer-events-none"></div>
+
+    <!-- Smartphone Wrapper Mockup -->
+    <div class="phone-mockup">
+      <!-- Notch / Dynamic Island -->
+      <div id="phone-notch" class="phone-notch">
+        <div class="notch-camera"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-800"></div>
+      </div>
+      
+      <!-- Phone Viewport -->
+      <div class="phone-screen select-none">
+        
+        <!-- Status Bar -->
+        <div class="phone-status-bar">
+          <div>15:00</div>
+          <div class="flex items-center gap-1.5 text-[15px]">
+            <span class="material-symbols-outlined text-[15px]">signal_cellular_4_bar</span>
+            <span class="material-symbols-outlined text-[15px]">wifi</span>
+            <span class="material-symbols-outlined text-[15px]">battery_5_bar</span>
+          </div>
+        </div>
+
+        <!-- Screens Router Container -->
+        <div class="screen-container">
+
+          <!-- ==================== SCREEN 1: HOME ==================== -->
+          <section id="screen-home" class="screen active" data-title="Home Screen">
+            <!-- Header -->
+            <header class="flex items-center justify-between px-4 h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border border-outline-variant">
+                  <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-MFdUs3NTe44GhmaCLoVnrqE3oiJR57Z_GMfR3TLtNT6pgRk_VJCZ5ieFogXyjk4G60gq9qyPAPS1A3wT1_xA3rIzCorqRiDTluBfDGvY4Gg3FZHHlIrBzvQZqdHPcoLcGMM3NyUecR86U2bifj88kp1erv3F3zBePsKIcANncMP3kNw73Q6w-BWy7eoz6B7FQ8dz357Su0mjf8N90trHEEImHZVOhX5TSdFmQWmk_ZHom7dew5Jl6w">
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-[10px] font-semibold text-on-surface-variant/80 uppercase">Hi Marcus, Current Location</span>
+                  <div class="flex items-center gap-0.5">
+                    <span class="text-xs font-bold text-primary max-w-[150px] truncate">Downtown Central, Tower 4</span>
+                    <span class="material-symbols-outlined text-xs text-primary font-bold">expand_more</span>
+                  </div>
+                </div>
+              </div>
+              <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-transform active:scale-95 text-on-surface-variant relative">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-red-500"></span>
+              </button>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="flex-grow overflow-y-auto px-4 py-5 hide-scrollbar space-y-6">
+              <!-- Search Box -->
+              <div onclick="navigateTo('screen-select-vehicle')" class="relative group cursor-pointer active:scale-[0.99] transition-transform">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 flex items-center pointer-events-none">
+                  <span class="material-symbols-outlined text-primary">search</span>
+                </div>
+                <div class="w-full h-14 pl-12 pr-4 bg-white border border-outline-variant/30 rounded-2xl shadow-sm flex items-center font-['Montserrat'] font-semibold text-base text-outline">
+                  Where to?
+                </div>
+              </div>
+
+              <!-- Dual-mode Selector -->
+              <div class="bg-surface-container-low p-1.5 rounded-2xl flex gap-1 border border-outline-variant/20 shadow-sm">
+                <button onclick="handleModeSwitch('taxi')" id="mode-taxi" class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 bg-primary text-white shadow-md shadow-blue-500/10">
+                  <span class="material-symbols-outlined text-lg">local_taxi</span>
+                  <span>Taxi</span>
+                </button>
+                <button onclick="handleModeSwitch('rental')" id="mode-rental" class="flex-grow py-3 px-4 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 text-on-surface-variant hover:bg-surface-container-high">
+                  <span class="material-symbols-outlined text-lg">car_rental</span>
+                  <span>Rental</span>
+                </button>
+              </div>
+
+              <!-- Quick Vehicle Grid -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 id="choose-vehicle-header" class="font-['Montserrat'] font-bold text-base text-on-surface">Choose Ride</h2>
+                  <button class="text-xs font-bold text-primary">See all</button>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <!-- Card 1 -->
+                  <div onclick="selectVehicleCard('economy'); navigateTo('screen-select-vehicle')" class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/15 flex flex-col gap-2 active:scale-[0.98] transition-all cursor-pointer">
+                    <div class="h-24 w-full rounded-xl overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-high flex items-center justify-center">
+                      <img class="w-4/5 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuLIAJh5mdZqVkdN2v_8u8RwLP8G_jeLHA9cPp9yDVd7w6TK7aN2DVNGpMVI-pg2JpgW4n04D81nWoGYkh4zUBhEqynmg_TqMKnk2mtUI_67xnRivdfrgZHqxoMZOt6QH02SE8vZ-F0lQkCAMBuyKH5gi29i44KPhbiirHwiVrqS6ioS4VVG966Q6dZemY6uU0yvEUPKqr--KjhSrdECN2QX6G-8YYbwMxPqhDvAmLjWcZlMpDoYg5rQ">
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-on-surface">Car Taxi</p>
+                      <p class="text-[10px] text-on-surface-variant font-medium">From $8.50</p>
+                    </div>
+                  </div>
+                  <!-- Card 2 -->
+                  <div onclick="selectVehicleCard('bike'); navigateTo('screen-select-vehicle')" class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/15 flex flex-col gap-2 active:scale-[0.98] transition-all cursor-pointer">
+                    <div class="h-24 w-full rounded-xl overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-high flex items-center justify-center">
+                      <img class="w-3/4 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4BPS645ryEbOTsnHuZFfEkC7f7RaJC57tH7bvBkF7TmZ1JVRITb31pgi6TQAnxpgb9t056P_Z2Me33rMCyF3zEAmnMtV-JYdNMA5sQImRNS-33IrPTSFOg9dpZu5lJr3e_T4J5BfjOzyGYFm7sQXeibNN2max4YDSBjU559MabYk5rqITew3lZN_2_kS78owuvEhIHF46WDY_XnbBITwh0EaIlxMgAR1aBg640c19LwipxPoQ9FaTWA">
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-on-surface">Bike Taxi</p>
+                      <p class="text-[10px] text-on-surface-variant font-medium">From $3.20</p>
+                    </div>
+                  </div>
+                  <!-- Card 3 -->
+                  <div onclick="navigateTo('screen-rental-details')" class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/15 flex flex-col gap-2 active:scale-[0.98] transition-all cursor-pointer">
+                    <div class="h-24 w-full rounded-xl overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-high flex items-center justify-center">
+                      <img class="w-4/5 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNC9TGjIUQGbieiqkBRe48RgnoX3OueUrZGvOG8pXjL9bNFzxiNZq55nJ8p7z87gL_sz4YIxeEsvskfUUv3zcZWNoniXZJtOAxN5TF6I1-VvkjDOwjn0iKKR9hSFYCZ23hvHVM4N7dgHoNWEfB7Ps7AMwlAn8wknjUZV-_Byv2buDBSyWMlB1uOSp5Pw2G8YHjLxY0UH8PNqE0ABX7hdL4PHIcFmZe1hLN6r6vVBA90ZE77iPYnXL9Ug">
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-on-surface">Car Rental</p>
+                      <p class="text-[10px] text-on-surface-variant font-medium">From $45/day</p>
+                    </div>
+                  </div>
+                  <!-- Card 4 -->
+                  <div onclick="navigateTo('screen-rental-details')" class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/15 flex flex-col gap-2 active:scale-[0.98] transition-all cursor-pointer">
+                    <div class="h-24 w-full rounded-xl overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-high flex items-center justify-center">
+                      <img class="w-3/4 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuGoI3D1N3J8sJ8SoGx42MYIwR3Qa5E31fENXHaO_Gz2UOJROOd0Mukum4_Pomy3gCRoyGP7vAkPw-QJgcVhweU1LMhYP9OpQetScsDVKb97BueI0aoY7GLW7y1XGjNkB8cMqTti6C5L2DP8Xf23rD6HdIzAEwx-3oWLcOO0CpLbQsMNGH2_-bKCu72o61V-FCaQmY8cV438cb6pivVgogNdWjqQ-6f8GPvfEzy-lIZipfJTHW4uQ2ziA">
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-on-surface">Bike Rental</p>
+                      <p class="text-[10px] text-on-surface-variant font-medium">From $20/day</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Promo Banner -->
+              <div onclick="navigateTo('screen-rental-details')" class="relative h-36 rounded-2xl overflow-hidden group cursor-pointer shadow-md active:scale-[0.99] transition-transform">
+                <div class="absolute inset-0 bg-blue-600/90 z-10 flex flex-col justify-center px-5 text-white">
+                  <span class="bg-white/20 w-fit px-2.5 py-0.5 rounded-full text-[10px] font-bold mb-1.5 backdrop-blur-md">Limited Offer</span>
+                  <h3 class="font-['Montserrat'] font-bold text-lg leading-tight mb-0.5">Weekend Rental<br>30% Off</h3>
+                  <p class="text-[11px] opacity-80">Book for 3 days or more.</p>
+                </div>
+                <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz5rZh4m_1dH2wEEKxVwJlMqF_mECjwyjEruJQC8aHRJa_bb-A1-Fzn3-n_Gisl-Ox-KFUKyxONNUhv2W9hCbti1L574KsW3sV8E1I2WmpHCJZ7o4HkC5scMI9SKHzVtnUYec-MutN5a7MdONtR6CkqnFhUcb_o65KrC9Ni2mixPGK4KYgY0zPM-1pqr4ZG75eE2plD5Nmuc9ctgA81KJ3xfjF8CfozU4Ag6lwTmeEHjwuM6-B_-_cow">
+              </div>
+
+              <!-- Recent Destinations -->
+              <div class="space-y-3">
+                <h2 class="font-['Montserrat'] font-bold text-base text-on-surface">Recent Destinations</h2>
+                <div class="space-y-2">
+                  <!-- Dest 1 -->
+                  <div onclick="navigateTo('screen-select-vehicle')" class="flex items-center gap-3 p-3 bg-white hover:bg-surface-container-low rounded-xl border border-outline-variant/10 shadow-[0_2px_8px_rgba(0,0,0,0.02)] cursor-pointer transition-colors">
+                    <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                      <span class="material-symbols-outlined text-xl">work</span>
+                    </div>
+                    <div class="flex-grow">
+                      <p class="text-xs font-bold text-on-surface">Global Tech Park</p>
+                      <p class="text-[10px] text-on-surface-variant">Outer Ring Road, Block B</p>
+                    </div>
+                    <span class="material-symbols-outlined text-outline text-lg">chevron_right</span>
+                  </div>
+                  <!-- Dest 2 -->
+                  <div onclick="navigateTo('screen-select-vehicle')" class="flex items-center gap-3 p-3 bg-white hover:bg-surface-container-low rounded-xl border border-outline-variant/10 shadow-[0_2px_8px_rgba(0,0,0,0.02)] cursor-pointer transition-colors">
+                    <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                      <span class="material-symbols-outlined text-xl">shopping_bag</span>
+                    </div>
+                    <div class="flex-grow">
+                      <p class="text-xs font-bold text-on-surface">The Grand Mall</p>
+                      <p class="text-[10px] text-on-surface-variant">Downtown 5th Avenue</p>
+                    </div>
+                    <span class="material-symbols-outlined text-outline text-lg">chevron_right</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <nav class="flex justify-around items-center h-16 bg-white border-t border-outline-variant/30 px-2 shrink-0 z-50">
+              <a class="flex flex-col items-center justify-center bg-blue-50 text-primary rounded-xl px-3 py-1 scale-95 transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+                <span class="text-[10px] font-bold">Home</span>
+              </a>
+              <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-slate-50 rounded-xl px-3 py-1 transition-all" href="#" onclick="alert('Demo: Select active booking screens inside simulator.')">
+                <span class="material-symbols-outlined">directions_car</span>
+                <span class="text-[10px] font-semibold">Bookings</span>
+              </a>
+              <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-slate-50 rounded-xl px-3 py-1 transition-all" href="#" onclick="triggerScenario('wallet')">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span class="text-[10px] font-semibold">Wallet</span>
+              </a>
+              <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-slate-50 rounded-xl px-3 py-1 transition-all" href="#" onclick="alert('Profile detail mockup: Marcus, Platinum Rider.')">
+                <span class="material-symbols-outlined">person</span>
+                <span class="text-[10px] font-semibold">Profile</span>
+              </a>
+            </nav>
+          </section>
+
+
+          <!-- ==================== SCREEN 2: SELECT VEHICLE ==================== -->
+          <section id="screen-select-vehicle" class="screen" data-title="Select Ride Screen">
+            <!-- Header -->
+            <header class="flex items-center justify-between px-4 h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 shrink-0 z-20">
+              <button onclick="navigateTo('screen-home', 'backward')" class="flex items-center justify-center w-9 h-9 rounded-full hover:bg-slate-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-primary font-bold">arrow_back</span>
+              </button>
+              <div class="flex flex-col items-center">
+                <span class="text-[10px] font-semibold text-on-surface-variant/80 uppercase">Current Destination</span>
+                <span class="text-xs font-bold text-primary">Downtown Plaza</span>
+              </div>
+              <div class="w-9 h-9 rounded-full overflow-hidden border border-primary-container">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2akuGTmcFqAy4sTY35KLoHyC8rfZVNd2IXj5inc--f-_b14U9K_Leirm4puXibGyvRcmCCknzdChH64TAUUVpBEgimxSnX29gqldwUwlgjs38iswhsiajnRjENo5NuHqB43EhRz5rd-lSBHoafssxq2Tbq9H0aFrgFctTMdx3pEaMAfXmSVFfgnlHSqmAe4TOzyse-saNpQ0mz-o0HKTGZJP_xLW8jvJVuvc6wfP5SV21SHQnXo0rNQ">
+              </div>
+            </header>
+
+            <!-- Map View Container -->
+            <div class="flex-grow relative overflow-hidden bg-slate-100">
+              <!-- Render Interactive Canvas Map -->
+              <canvas id="select-vehicle-map-canvas" class="w-full h-full object-cover" width="390" height="420"></canvas>
+              
+              <!-- Floating Map Overlay Status -->
+              <div class="absolute top-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-md flex items-center gap-2 border border-outline-variant/20">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                <span class="text-[11px] font-bold text-on-surface">Finding best routes...</span>
+              </div>
+            </div>
+
+            <!-- Bottom Sheet -->
+            <section class="bg-white/95 backdrop-blur-md rounded-t-[28px] border-t border-outline-variant/20 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] px-4 pb-28 pt-4 space-y-4 relative z-30 shrink-0">
+              <!-- Handle Bar -->
+              <div class="w-12 h-1 bg-slate-300 rounded-full mx-auto mb-1"></div>
+              
+              <h2 class="font-['Montserrat'] font-bold text-base text-on-surface">Choose a ride</h2>
+              
+              <!-- Vehicles List -->
+              <div class="space-y-2 max-h-[170px] overflow-y-auto hide-scrollbar">
+                
+                <!-- Vehicle: Economy -->
+                <div onclick="selectVehicleCard('economy')" id="vehicle-card-economy" class="group flex items-center p-4 bg-blue-500/10 rounded-2xl border-2 border-primary transition-all duration-300 cursor-pointer shadow-sm">
+                  <div class="w-16 h-12 mr-3 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-center p-1">
+                    <img class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIMjHGoqs4QTCRKZqKYSvAh8HFL09OZqdBZEdk__u_THavWCwVfe_JowTjOfPA5KCevEQH88bIQXQfZca_u_tngnrMg2Ubbxq9lX33q1fUSnlAdOuchW_GZ46LnN5k2kwUkQBiFcEz7KJrf9hx6M-Mmz1bSt08sf70koZqZL-57Rfr9BXPkMojS0J6229BIJ5QWbHVvmvj4Ea-doU2LenSISbPCohfdOlquBcwEAJ5nbdCaA3tNsyIrw">
+                  </div>
+                  <div class="flex-grow">
+                    <div class="flex items-center gap-1">
+                      <span class="text-xs font-bold text-on-surface">Economy Car</span>
+                      <span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+                      <span class="text-[10px] text-on-surface-variant font-bold">4</span>
+                    </div>
+                    <p class="text-[10px] text-on-surface-variant">Affordable, everyday rides</p>
+                    <p class="text-primary text-[10px] font-bold mt-0.5">3 min away</p>
+                  </div>
+                  <div class="text-right flex flex-col items-end gap-1">
+                    <p class="text-xs font-bold text-on-surface">$12.50</p>
+                    <div class="selection-indicator">
+                      <span class="material-symbols-outlined text-primary text-2xl">check_circle</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vehicle: Premium -->
+                <div onclick="selectVehicleCard('premium')" id="vehicle-card-premium" class="group flex items-center p-4 bg-white rounded-2xl border-2 border-transparent transition-all duration-200 cursor-pointer">
+                  <div class="w-16 h-12 mr-3 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-center p-1">
+                    <img class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8CwX6iNEn0uGsdNZgp_Io0cLWuZAOE6cmIyySnmq8S6XC8oyI-U7JwbtBJLpzk2OckLfDg6H-Me-X7_8vkIyCetI1vIceUzyAYF37jSZvG48itpUaHPg2hYvVFTNM9-GnNbiNG7X3QemvHpDl9Sd-xwZaKufv3vk18RWVfPYTITWOXJjA5wxzV955HQaMz-MA_g86Cr4_Qs4rDadllZqN3wqceb8kJ-zhebBfpOOzjOq1nnc1Ap1U_w">
+                  </div>
+                  <div class="flex-grow">
+                    <div class="flex items-center gap-1">
+                      <span class="text-xs font-bold text-on-surface">Premium Car</span>
+                      <span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+                      <span class="text-[10px] text-on-surface-variant font-bold">4</span>
+                    </div>
+                    <p class="text-[10px] text-on-surface-variant">Luxury vehicles & top drivers</p>
+                    <p class="text-on-surface-variant text-[10px] font-bold mt-0.5">6 min away</p>
+                  </div>
+                  <div class="text-right flex flex-col items-end gap-1">
+                    <p class="text-xs font-bold text-on-surface">$24.00</p>
+                    <div class="selection-indicator"></div>
+                  </div>
+                </div>
+
+                <!-- Vehicle: Quick Bike -->
+                <div onclick="selectVehicleCard('bike')" id="vehicle-card-bike" class="group flex items-center p-4 bg-white rounded-2xl border-2 border-transparent transition-all duration-200 cursor-pointer">
+                  <div class="w-16 h-12 mr-3 bg-slate-50 border border-slate-100 rounded-lg flex items-center justify-center p-1">
+                    <img class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGBR6hOgvLDbBUpdD_0F8C1pBO76Q8rshG5aoSYXnUeoYvPDOOpVijYuSvNQrPhBkXiVIf7Jev2kg4DMlNQ-RKcLnXfetI2_WGoewb_SVztKJFvX49smmxfE_Sqzgh8v2KApaM94W5HyyEtr6k0yhh_6T6uBjkVtjz3av3jv_iZwoVhoMvmz0knkRhdre_iNu-xFbnn5yKmkl1ok_DYuBhyYlsb4Frascxf7PkuQLAUj2EEA9v1fCUg">
+                  </div>
+                  <div class="flex-grow">
+                    <div class="flex items-center gap-1">
+                      <span class="text-xs font-bold text-on-surface">Quick Bike</span>
+                      <span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+                      <span class="text-[10px] text-on-surface-variant font-bold">1</span>
+                    </div>
+                    <p class="text-[10px] text-on-surface-variant">Fastest through traffic</p>
+                    <p class="text-on-surface-variant text-[10px] font-bold mt-0.5">2 min away</p>
+                  </div>
+                  <div class="text-right flex flex-col items-end gap-1">
+                    <p class="text-xs font-bold text-on-surface">$8.20</p>
+                    <div class="selection-indicator"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Option -->
+              <div class="pt-2 border-t border-outline-variant/20">
+                <button class="w-full flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors border border-outline-variant/10">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-xl">account_balance_wallet</span>
+                    <div class="text-left">
+                      <p class="text-xs font-bold text-on-surface">Visa •••• 4242</p>
+                      <p class="text-[10px] text-on-surface-variant font-semibold">Virtual Balance: <span class="widget-balance text-primary">$124.50</span></p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+              </div>
+
+              <!-- Action CTA -->
+              <div class="absolute bottom-0 left-0 w-full p-4 bg-white/95 backdrop-blur-md pb-6 flex gap-3">
+                <button onclick="navigateTo('screen-home', 'backward')" class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+                <button onclick="navigateTo('screen-active-trip')" class="flex-grow bg-primary text-white h-14 rounded-2xl font-bold font-['Montserrat'] text-base shadow-lg shadow-blue-500/10 active:scale-98 transition-all flex items-center justify-center gap-2 hover:bg-blue-600">
+                  <span>Book Now</span>
+                  <span class="material-symbols-outlined text-xl">bolt</span>
+                </button>
+              </div>
+            </section>
+          </section>
+
+
+          <!-- ==================== SCREEN 3: RENTAL DETAILS ==================== -->
+          <section id="screen-rental-details" class="screen" data-title="Rental Details">
+            <!-- Header -->
+            <header class="flex items-center justify-between px-4 h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 shrink-0 z-20">
+              <div class="flex items-center gap-3">
+                <button onclick="navigateTo('screen-home', 'backward')" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined text-primary font-bold">arrow_back</span>
+                </button>
+                <h1 class="font-['Montserrat'] font-bold text-base text-primary">Vehicle Details</h1>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="this.classList.toggle('text-red-500')" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 active:scale-95 transition-transform text-on-surface-variant">
+                  <span class="material-symbols-outlined">favorite</span>
+                </button>
+                <button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 active:scale-95 transition-transform text-on-surface-variant">
+                  <span class="material-symbols-outlined">share</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="flex-grow overflow-y-auto pb-24 hide-scrollbar">
+              <!-- Hero Gallery -->
+              <div class="relative w-full h-[220px] bg-slate-200 overflow-hidden group shrink-0">
+                <div class="flex h-full transition-transform duration-500 ease-out" id="gallery-container">
+                  <!-- Slide 1 -->
+                  <div class="min-w-full h-full relative">
+                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRV4iPRhnZlSqERdnhIqZW1dnpBzuF4UWDREsItxVH4Vv2aVrVEbogi6p2LoXj44txXo7DBjlmy2V0b_ni_0M861wjCXHGR9ifGQoP2TwaeKbmHTVQFwHgn6vBH50ibn0gKzTDfXWg0IH4f-jbB3IKX3DhkJfUBcu7DWmhQ9MEFpyGMgveorr2qbqLiqPDQkOH2gLqiZh0bGsskh4w_fuxJOlezrsLvNdiGXiAUwg8nh-B77PNkIK8wA')"></div>
+                  </div>
+                  <!-- Slide 2 -->
+                  <div class="min-w-full h-full relative">
+                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBruO21A_g7UYHagvvRZaEiFwt1QfAuxXSNIZ0tvX4BJ75cvbwhbIthUsxb9xbWe5aP5F3EJbcdhAxpi3ixxKWsMJrQfO2HX8NpaR9FnwAW3sp4_0xkV_sR_9ayWPvgNUKcC2fJwFg9kRitbFcLh6iHJfTGc6DuvbczwUsdBvy1H-p6gxF2rjvn8mhEIrwjMn5fhvFacJ3LAf_zi-wqPmEGfJ_KryOHEI1pAZqcJlg5pKFIj8SKEw1orA')"></div>
+                  </div>
+                  <!-- Slide 3 -->
+                  <div class="min-w-full h-full relative">
+                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASUEgqJ5HufJKgdUPinNXk1iurRarQ1zL0L05k_blx9OG6ULJxj1GCh7RURw-Uco1yTZUg2qH4pxMeblDXKtEZOACCW2cfkzRALHBohsNhEpE5kdg-dXVUrZq1xwLfi__POK2TYG59iHUzmzNKMKEwjosicA3aQOrg1oGlTpQnMc8OWRHUh2f6PSal4ccB1InpyWOHzg0nOiGUA4Ts6-aRfQM_TbTwIl8f1dmSD3eJaIHNZh6d-qi4Fg')"></div>
+                  </div>
+                </div>
+                <!-- Gallery Indicators -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+                  <div onclick="selectSlide(0)" class="gallery-dot active h-1.5 w-1.5 rounded-full bg-primary transition-all duration-300 cursor-pointer"></div>
+                  <div onclick="selectSlide(1)" class="gallery-dot h-1.5 w-1.5 rounded-full bg-white/60 transition-all duration-300 cursor-pointer"></div>
+                  <div onclick="selectSlide(2)" class="gallery-dot h-1.5 w-1.5 rounded-full bg-white/60 transition-all duration-300 cursor-pointer"></div>
+                </div>
+                <!-- Floating Badge -->
+                <div class="absolute top-4 right-4 bg-primary-container text-on-primary-container font-semibold px-2.5 py-0.5 rounded-lg text-[10px] shadow-md border border-primary/20 z-20">
+                  Electric
+                </div>
+              </div>
+
+              <!-- Content details -->
+              <div class="px-4 -mt-6 relative z-10 space-y-5">
+                <!-- Title Card -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/15">
+                  <div class="flex justify-between items-start mb-1.5">
+                    <div>
+                      <h2 class="font-['Montserrat'] font-bold text-base text-on-surface">Tesla Model S</h2>
+                      <p class="text-[10px] text-on-surface-variant font-medium">Plaid Edition • 2023</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-['Montserrat'] font-bold text-base text-primary">$120</p>
+                      <p class="text-[9px] text-on-surface-variant font-semibold uppercase">per day</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 text-primary">
+                    <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="text-xs font-bold">4.9</span>
+                    <span class="text-[10px] text-on-surface-variant font-medium ml-1">(128 reviews)</span>
+                  </div>
+                </div>
+
+                <!-- Specs Grid -->
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bento-inner-box p-3 rounded-xl flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-primary text-xl mb-1">settings</span>
+                    <p class="text-[9px] text-on-surface-variant font-bold uppercase">Auto</p>
+                  </div>
+                  <div class="bento-inner-box p-3 rounded-xl flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-primary text-xl mb-1">event_seat</span>
+                    <p class="text-[9px] text-on-surface-variant font-bold uppercase">5 Seats</p>
+                  </div>
+                  <div class="bento-inner-box p-3 rounded-xl flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-primary text-xl mb-1">ev_station</span>
+                    <p class="text-[9px] text-on-surface-variant font-bold uppercase">Tesla Super</p>
+                  </div>
+                </div>
+
+                <!-- Duration Pickers -->
+                <div class="space-y-2">
+                  <h3 class="font-['Montserrat'] font-bold text-xs text-on-surface uppercase tracking-wider">Rental Duration</h3>
+                  <div class="space-y-2">
+                    <!-- Pickup -->
+                    <div class="flex items-center gap-3 bg-surface-container-low px-4 py-2.5 rounded-xl border border-outline-variant/35 focus-within:border-primary transition-colors">
+                      <span class="material-symbols-outlined text-on-surface-variant">calendar_today</span>
+                      <div class="flex-grow">
+                        <label class="block text-[8px] text-on-surface-variant font-bold uppercase tracking-wider">Pickup Date</label>
+                        <input onchange="calculateRentalPrice()" id="pickup-time" class="w-full bg-transparent border-none p-0 focus:ring-0 text-xs font-bold text-on-surface" type="datetime-local"/>
+                      </div>
+                    </div>
+                    <!-- Drop-off -->
+                    <div class="flex items-center gap-3 bg-surface-container-low px-4 py-2.5 rounded-xl border border-outline-variant/35 focus-within:border-primary transition-colors">
+                      <span class="material-symbols-outlined text-on-surface-variant">calendar_month</span>
+                      <div class="flex-grow">
+                        <label class="block text-[8px] text-on-surface-variant font-bold uppercase tracking-wider">Drop-off Date</label>
+                        <input onchange="calculateRentalPrice()" id="dropoff-time" class="w-full bg-transparent border-none p-0 focus:ring-0 text-xs font-bold text-on-surface" type="datetime-local"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pricing Summary Card -->
+                <div class="bg-white p-4 rounded-2xl border border-outline-variant/15 shadow-sm">
+                  <h3 class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-2.5">Price Summary</h3>
+                  <div class="space-y-1.5 text-xs text-on-surface-variant">
+                    <div class="flex justify-between font-medium">
+                      <span id="summary-days-label">Daily Rate ($120 x 3 days)</span>
+                      <span id="summary-days-price" class="text-on-surface font-bold">$360.00</span>
+                    </div>
+                    <div class="flex justify-between font-medium">
+                      <span>Standard Insurance</span>
+                      <span id="summary-insurance-price" class="text-on-surface font-bold">$45.00</span>
+                    </div>
+                    <div class="flex justify-between font-medium">
+                      <span>Service Processing Fee</span>
+                      <span class="text-on-surface font-bold">$12.50</span>
+                    </div>
+                    <div class="pt-2 mt-2 border-t border-outline-variant/30 flex justify-between items-center text-on-surface">
+                      <span class="font-['Montserrat'] font-bold text-sm">Total Price</span>
+                      <span id="summary-total-price" class="font-['Montserrat'] font-bold text-base text-primary">$417.50</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Terms and Conditions Toggle -->
+                <div class="flex items-center justify-between bg-surface-container-low px-4 py-3 rounded-xl border border-outline-variant/20">
+                  <div class="flex items-center gap-2 text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+                    <span class="text-xs font-bold">Accept Terms & Conditions</span>
+                  </div>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input onchange="handleTermsToggle(this.checked)" id="termsToggle" class="sr-only peer" type="checkbox"/>
+                    <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Persistent Bottom CTA -->
+            <div class="absolute bottom-0 left-0 w-full p-4 bg-white/95 backdrop-blur-md pb-6">
+              <button onclick="handleReserveClick()" id="reserveBtn" class="w-full bg-gray-400 text-white font-['Montserrat'] font-bold py-4 rounded-2xl shadow-md h-[56px] flex items-center justify-center gap-2 cursor-not-allowed" disabled>
+                <span>Reserve Now</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </section>
+
+
+          <!-- ==================== SCREEN 4: ACTIVE TRIP ==================== -->
+          <section id="screen-active-trip" class="screen" data-title="Active Trip Screen">
+            <!-- Header -->
+            <header class="flex items-center justify-between px-4 h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 shrink-0 z-20">
+              <button onclick="navigateTo('screen-home', 'backward')" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-on-surface">arrow_back</span>
+              </button>
+              <div class="flex flex-col items-center">
+                <h1 class="font-['Montserrat'] font-bold text-base text-primary tracking-tight">Active Trip</h1>
+              </div>
+              <button onclick="alert('SOS Emergency Signal Sent! Support agents have been patched into your call.')" class="bg-red-50 text-red-600 flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold text-xs transition-transform active:scale-95 border border-red-100">
+                <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">sos</span>
+                <span>SOS</span>
+              </button>
+            </header>
+
+            <!-- Map View Area -->
+            <div class="flex-grow relative overflow-hidden bg-slate-100">
+              <!-- Render Active Map Canvas -->
+              <canvas id="active-trip-map-canvas" class="w-full h-full object-cover" width="390" height="520"></canvas>
+              
+              <!-- Floating status tag -->
+              <div id="trip-eta-badge" class="absolute top-4 left-1/2 -translate-x-1/2 z-20">
+                <div class="bg-white/95 backdrop-blur-md shadow-md px-5 py-2.5 rounded-full flex items-center gap-2 border border-outline-variant/20">
+                  <div class="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
+                  <span id="trip-eta-text" class="text-xs font-bold text-on-surface">Arriving in <span class="text-primary font-bold">2 mins</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Driver card wrapper -->
+            <div class="absolute bottom-0 left-0 w-full p-4 pb-6 z-30 shrink-0">
+              <div class="bg-white rounded-[28px] border border-outline-variant/20 shadow-lg overflow-hidden">
+                <!-- Profile Section -->
+                <div class="p-4 flex items-center gap-3 border-b border-slate-100">
+                  <div class="relative shrink-0">
+                    <img class="w-14 h-14 rounded-2xl object-cover shadow-sm border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG6OG9XL4l_X6AU6aL_O-5BZuzHxz7iGJaOzysTlGYE3B9V18CUsRcxOUzFsxQYn0vU376rtqVz6qNgG6o61BRIRYyrMF4GKT2PCJ5KJTmWdXdV3y7gG4_cjngUO_09W83JB1n94HOpqZQgs30ICNXPuCbZSp6B1mRigWZu3qhE-EYN8BafeAORc62absZjGP7e_d9MU4p42qRtrVMS7DZQCjBBvCOCWNZEIHwaUa7L6wrrofBiedATw">
+                    <div class="absolute -bottom-1 -right-1 bg-blue-50 text-primary border border-blue-100 px-1.5 py-0.5 rounded-lg flex items-center gap-0.5 shadow-sm">
+                      <span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                      <span class="text-[9px] font-bold">4.9</span>
+                    </div>
+                  </div>
+                  <div class="flex-grow min-w-0">
+                    <div class="flex justify-between items-start gap-1">
+                      <div class="min-w-0">
+                        <h3 class="text-xs font-bold text-on-surface truncate">Marcus Henderson</h3>
+                        <p class="text-[10px] text-on-surface-variant font-medium truncate">Black Tesla Model 3</p>
+                      </div>
+                      <div class="bg-slate-100 px-2 py-1 rounded-lg border border-outline-variant/30 shrink-0 text-center">
+                        <span class="text-[9px] font-bold text-on-surface tracking-widest block font-mono">KRA 451</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Call and message action buttons -->
+                <div class="p-4 grid grid-cols-2 gap-2 border-b border-slate-100">
+                  <button onclick="alert('Chat Module: Opening messaging channel with driver Marcus Henderson...')" class="h-12 bg-slate-50 hover:bg-slate-100 text-on-surface font-semibold text-xs flex items-center justify-center gap-2 rounded-xl transition-all active:scale-95 border border-outline-variant/10">
+                    <span class="material-symbols-outlined text-lg">chat_bubble</span>
+                    <span>Message</span>
+                  </button>
+                  <button onclick="alert('VoIP: Dialing +1 (555) 0192 (Driver Marcus Henderson)...')" class="h-12 bg-primary hover:bg-blue-600 text-white font-semibold text-xs flex items-center justify-center gap-2 rounded-xl transition-all active:scale-95 shadow-md shadow-blue-500/10">
+                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">call</span>
+                    <span>Call Driver</span>
+                  </button>
+                </div>
+
+                <!-- Footer options -->
+                <div class="px-4 py-3 flex items-center justify-between bg-slate-50">
+                  <button id="cancel-ride-btn" onclick="document.getElementById('cancel-modal').classList.remove('hidden')" class="text-on-surface-variant hover:text-red-600 transition-colors font-bold text-xs flex items-center gap-1">
+                    <span class="material-symbols-outlined text-base">close</span>
+                    <span>Cancel Ride</span>
+                  </button>
+                  <div class="flex items-center gap-1.5 bg-blue-50 text-blue-600 px-2.5 py-0.5 rounded-full border border-blue-100">
+                    <span class="material-symbols-outlined text-xs">verified_user</span>
+                    <span class="text-[9px] font-bold">Secure Ride</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cancel modal -->
+            <div id="cancel-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+              <div class="bg-white w-full max-w-[320px] rounded-3xl p-5 shadow-xl border border-slate-100">
+                <h2 class="font-['Montserrat'] font-bold text-base text-on-surface mb-2">Cancel Ride?</h2>
+                <p class="text-xs text-on-surface-variant font-medium leading-relaxed mb-4">A cancellation fee may apply if the driver has already started moving towards you.</p>
+                <div class="flex flex-col gap-2">
+                  <button onclick="document.getElementById('cancel-modal').classList.add('hidden'); navigateTo('screen-home', 'backward'); logSimulation('Ride Cancelled by user. Refund applied.', 'error');" class="h-12 w-full bg-red-600 text-white rounded-xl font-bold text-xs shadow-md shadow-red-500/10 active:scale-95 transition-all hover:bg-red-700">Confirm Cancellation</button>
+                  <button onclick="document.getElementById('cancel-modal').classList.add('hidden')" class="h-12 w-full bg-slate-100 text-on-surface rounded-xl font-bold text-xs active:scale-95 transition-all">Keep Ride</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div> <!-- End screen-container -->
+
+        <!-- Phone home indicator bar -->
+        <div class="phone-home-indicator"></div>
+
+      </div> <!-- End phone-screen -->
+    </div> <!-- End phone-mockup -->
+  </main>
+
+  <!-- Script references -->
+  <script src="app.js"></script>
+</body>
+</html>

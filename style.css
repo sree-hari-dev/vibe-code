@@ -1,0 +1,269 @@
+/* 
+ * Momentum - Custom Application Stylesheet
+ * Incorporates Stitch design system colors, custom animations, 
+ * device simulator styling, and smooth screen transition logic.
+ */
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-container: #dbe1ff;
+  --on-primary-container: #00174b;
+  --secondary: #555f6f;
+  --on-secondary: #ffffff;
+  --secondary-container: #d6e0f3;
+  --background: #f8f9fa;
+  --surface: #ffffff;
+  --surface-container-low: #f3f4f5;
+  --surface-container: #edeeef;
+  --surface-container-high: #e7e8e9;
+  --surface-container-highest: #e1e3e4;
+  --on-surface: #191c1d;
+  --on-surface-variant: #434655;
+  --outline: #737686;
+  --outline-variant: #c3c6d7;
+  --error: #ba1a1a;
+  
+  /* Desktop Dashboard Styling */
+  --dashboard-bg: #0b0f19;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Base Styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--on-surface);
+  overflow-x: hidden;
+}
+
+/* Scrollbar Hiding */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Material Symbols Outlined Custom Configuration */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Smartphone Simulator Styles */
+.phone-mockup {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  border-radius: 48px;
+  background: #1e1e1e;
+  padding: 12px;
+  box-shadow: 
+    0px 25px 50px -12px rgba(0, 0, 0, 0.4),
+    0px 0px 0px 4px #2e2e2e,
+    inset 0px 0px 0px 2px #444;
+  border: 4px solid #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Notch / Dynamic Island */
+.phone-notch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 30px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phone-notch.expanded {
+  width: 240px;
+  height: 44px;
+  border-radius: 22px;
+}
+
+.phone-notch .notch-camera {
+  width: 12px;
+  height: 12px;
+  background: #111;
+  border-radius: 50%;
+  border: 2px solid #222;
+}
+
+/* Simulator Screen Viewport */
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--background);
+  border-radius: 36px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Custom Status Bar inside Simulator */
+.phone-status-bar {
+  height: 40px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #000;
+  background: transparent;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* Home indicator line at the bottom */
+.phone-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 5px;
+  background: #a3a3a3;
+  border-radius: 10px;
+  z-index: 99;
+  pointer-events: none;
+}
+
+/* Screen Slide Transitions System */
+.screen-container {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  height: calc(100% - 40px); /* Subtract status bar */
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--background);
+}
+
+/* Screen states */
+.screen.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.screen.slide-left {
+  opacity: 0;
+  transform: translateX(-100%);
+  z-index: 10;
+}
+
+.screen.slide-right {
+  opacity: 0;
+  transform: translateX(100%);
+  z-index: 10;
+}
+
+/* Map Overlay */
+.map-overlay-gradient {
+  background: linear-gradient(to bottom, rgba(248, 249, 250, 0.8) 0%, rgba(248, 249, 250, 0) 20%, rgba(248, 249, 250, 0) 80%, rgba(248, 249, 250, 0.9) 100%);
+}
+
+/* Custom animations */
+@keyframes pulse-ring {
+  0% { transform: scale(.33); opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+
+.pulse-ring-element::before {
+  content: '';
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  left: -100%;
+  top: -100%;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.animate-shake {
+  animation: shake 0.2s ease-in-out 0s 2;
+}
+
+/* Tesla Gallery styling */
+.gallery-dot.active {
+  width: 20px;
+  background-color: var(--primary);
+}
+
+.bento-inner-box {
+  background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(243,244,245,1) 100%);
+  border: 1px solid rgba(225,227,228,0.5);
+}
+
+/* Desktop Grid and Dashboard Panels */
+.dashboard-panel {
+  background: var(--dashboard-bg);
+  background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0, transparent 40%),
+                    radial-gradient(at 50% 100%, rgba(37, 99, 235, 0.08) 0, transparent 45%);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Pulse animation for active simulation status */
+@keyframes status-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.status-glow-active {
+  animation: status-glow 2s infinite ease-in-out;
+}
